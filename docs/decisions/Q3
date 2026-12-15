@@ -1,0 +1,28 @@
+4. Next checkpoint — Inventory ownership
+Q3. Suppose StaySphere has five services:
+- Booking Service
+- Hotel Service
+- Payment Service
+- Identity Service
+- Notification Service
+A hotel administrator marks physical room 101 as unavailable due to maintenance.
+
+Which service should own the inventory adjustment, and how should the other services learn about it?
+Explain the service ownership, communication mechanism, and what happens if a customer is simultaneously trying to book the last available room.
+
+A - Hotel service should own the inventory management and should trigger the updated inventory data to the consumers through event driven format to 
+other services like - booking service and notification service incase that room is be selected by the customer for booking, payment serive too in case of the two customers trying to book one room
+
+![alt text](image.png)
+
+A possible event contract:
+{
+  "eventId": "evt-1001",
+  "eventType": "RoomOutOfService",
+  "hotelId": "hotel-101",
+  "roomId": "room-101",
+  "roomTypeId": "deluxe",
+  "effectiveFrom": "2026-12-15",
+  "effectiveUntil": "2026-12-18",
+  "reason": "MAINTENANCE"
+}
